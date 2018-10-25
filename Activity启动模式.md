@@ -6,7 +6,7 @@
 
 ### 2. Intent中制定flag标志位（注：优先级高于launchMode，当同时存在，优先使用flag）
 * **FLAG_ACTIVITY_NO_HISTORY**\
-不会加入到历史栈中，只要用户离开该activity，就会finish掉，并且重来不会调用onAcitivityResult，在manifest中设置android:hoHistory效果一样
+不会加入到历史栈中，只要用户离开该activity，就会finish掉，并且重来不会调用onAcitivityForResult，在manifest中设置android:hoHistory效果一样
 
 * **FLAG_ACTIVITY_SINGLE_TOP**\
 同launchMode中的singleTop
@@ -45,4 +45,5 @@
 * alwaysRetainTaskStat:   如果用户长时间将某个task移入后台，则系统会将该task的栈内容弹出只剩下栈底的activity，此时用户再返回，则只能看到根activity了。如果栈底的activity的这个属性设置成true，则将阻止这一行为，从而保留所有的栈内容。
 * clearTaskOnLaunch：根activity的这个属性设置成true时，和上面的alwaysRetainTaskStat的属性为true情况搞好相反。
 * finishOnTaskLaunch：对于任何activity，如果它的这个属性设置成true，则当task被放置到后台，然后重新启动后，该activity将不存在了。
+* android:hoHistory：启动该activity将不被放入栈中，离开该页面就会finish掉，并且永远不会回调onActivityForResult
 
